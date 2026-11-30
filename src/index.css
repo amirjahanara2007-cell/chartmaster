@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    font-family: "Vazirmatn", system-ui, sans-serif;
+    background-color: #0b0e11;
+    color: #eaecef;
+    overflow-x: hidden;
+  }
+
+  body.in-game-lock {
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp Pro Exchange Obsidian Surface (Binance / Coinbase Advanced style) */
+.terminal-bg {
+  background-color: #0b0e11;
+  background-image:
+    radial-gradient(ellipse 60% 35% at 80% 0%, rgba(240, 185, 11, 0.045), transparent 65%),
+    radial-gradient(ellipse 45% 30% at 15% 100%, rgba(14, 203, 129, 0.035), transparent 60%);
+}
+
+/* Fever mode Binance-Gold border highlight */
+@keyframes feverRing {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(240, 185, 11, 0.65), 0 0 16px rgba(240, 185, 11, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 0 1.5px rgba(252, 213, 53, 0.95), 0 0 24px rgba(240, 185, 11, 0.32);
+  }
+}
+
+.fever-active {
+  animation: feverRing 1.4s ease-in-out infinite;
+  border-color: rgba(240, 185, 11, 0.8) !important;
+}
+
+/* Floating score feedback */
+@keyframes floatUpFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -56px) scale(0.98);
+  }
+}
+
+.floating-feedback {
+  animation: floatUpFade 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes topBannerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.top-transient-banner {
+  animation: topBannerIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Sakura petals & Japanese ambiance for Homma 1755 story */
+@keyframes sakuraFallDrift {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.85);
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.78);
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, -110px), 112vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes sakuraStageFall {
+  0% {
+    transform: translate3d(0, -24px, 0);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-55px, 270px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes sakuraFlutter {
+  0%, 100% {
+    transform: translateX(0px) rotate(0deg) scaleX(1);
+  }
+  25% {
+    transform: translateX(16px) rotate(68deg) scaleX(0.68);
+  }
+  50% {
+    transform: translateX(-8px) rotate(148deg) scaleX(0.95);
+  }
+  75% {
+    transform: translateX(14px) rotate(245deg) scaleX(0.62);
+  }
+}
+
+@keyframes branchSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes mistDrift {
+  0%, 100% {
+    transform: translateX(-6px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(10px);
+    opacity: 0.55;
+  }
+}
+
+@keyframes musicWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.sakura-fall-wrapper {
+  position: absolute;
+  top: -28px;
+  pointer-events: none;
+  animation: sakuraFallDrift linear infinite;
+}
+
+.sakura-stage-wrapper {
+  position: absolute;
+  top: -18px;
+  pointer-events: none;
+  animation: sakuraStageFall linear infinite;
+}
+
+.sakura-flutter {
+  animation: sakuraFlutter ease-in-out infinite;
+}
+
+.sakura-branch-left {
+  transform-origin: top left;
+  animation: branchSway 6.2s ease-in-out infinite;
+}
+
+.sakura-branch-right {
+  transform-origin: top right;
+  animation: branchSway 7.1s ease-in-out infinite reverse;
+}
+
+.japanese-mist {
+  animation: mistDrift 9s ease-in-out infinite;
+}
+
+.music-bar-1 {
+  transform-origin: bottom;
+  animation: musicWave 1.1s ease-in-out infinite;
+}
+.music-bar-2 {
+  transform-origin: bottom;
+  animation: musicWave 0.85s ease-in-out 0.2s infinite;
+}
+.music-bar-3 {
+  transform-origin: bottom;
+  animation: musicWave 1.25s ease-in-out 0.35s infinite;
+}
+
+.japanese-story-backdrop {
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(244, 63, 94, 0.14), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 85% 95%, rgba(245, 158, 11, 0.11), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 15% 85%, rgba(251, 113, 133, 0.08), transparent 60%);
+}
+
+@keyframes lanternFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.lantern-float {
+  animation: lanternFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes hommaBreath {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.homma-character {
+  animation: hommaBreath 3.8s ease-in-out infinite;
+}
+
+@keyframes brushSweep {
+  0% {
+    stroke-dashoffset: 320;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.brush-stroke-anim {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: brushSweep 1.2s ease-out forwards;
+}
+
+@keyframes candleRise {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.candle-bar-anim {
+  transform-origin: bottom;
+  animation: candleRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #273449;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4c68;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fever-active,
+  .floating-feedback,
+  .sakura-fall-wrapper,
+  .sakura-stage-wrapper,
+  .sakura-flutter,
+  .sakura-branch-left,
+  .sakura-branch-right,
+  .japanese-mist,
+  .music-bar-1,
+  .music-bar-2,
+  .music-bar-3,
+  .lantern-float,
+  .homma-character,
+  .brush-stroke-anim,
+  .candle-bar-anim {
+    animation: none !important;
+  }
+}
